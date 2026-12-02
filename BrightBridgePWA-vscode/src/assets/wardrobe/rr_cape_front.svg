@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -90 848 712" width="848" height="712"><defs><linearGradient id="goldG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEB9A"/><stop offset="1" stop-color="#C9921F"/></linearGradient></defs><g stroke-linecap="round"><path d="M262,456 C290,476 336,476 364,456" fill="none" stroke="#3B2226" stroke-width="7" stroke-linecap="round"/>
+<path d="M262,456 C290,476 336,476 364,456" fill="none" stroke="#F2C14E" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+<path d="M258.0,436.0 L262.2,446.2 L273.2,447.1 L264.8,454.2 L267.4,464.9 L258.0,459.2 L248.6,464.9 L251.2,454.2 L242.8,447.1 L253.8,446.2 Z" fill="url(#goldG2)" stroke="#3B2226" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M368.0,436.0 L372.2,446.2 L383.2,447.1 L374.8,454.2 L377.4,464.9 L368.0,459.2 L358.6,464.9 L361.2,454.2 L352.8,447.1 L363.8,446.2 Z" fill="url(#goldG2)" stroke="#3B2226" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="255" cy="448" r="3" fill="#fff"/><circle cx="365" cy="448" r="3" fill="#fff"/></g></svg>

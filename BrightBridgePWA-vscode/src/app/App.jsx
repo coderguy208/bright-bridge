@@ -13,7 +13,8 @@ import {
 import LandingPage from '../pages/LandingPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import { ResourceDetailPage, ResourcesPage, SettingsPage } from '../pages/ResourcePages.jsx'
-import { CheckinCalendarPage, CompanionPage, RafflePage, StreakRewardsPage } from '../pages/RewardsPages.jsx'
+import { CheckinCalendarPage, RafflePage, StreakRewardsPage } from '../pages/RewardsPages.jsx'
+import WardrobePage from '../pages/WardrobePage.jsx'
 
 // Preserve the edit query string when an old deployed HTML URL is opened.
 function LegacyJournalRedirect() {
@@ -42,7 +43,8 @@ function AppRoutes() {
         <Route path="/calendar" element={<CheckinCalendarPage />} />
         <Route path="/rewards" element={<StreakRewardsPage />} />
         <Route path="/raffle" element={<RafflePage />} />
-        <Route path="/companion" element={<CompanionPage />} />
+        <Route path="/wardrobe" element={<WardrobePage />} />
+        <Route path="/companion" element={<Navigate to="/wardrobe" replace />} />
       </Route>
 
       <Route path="/index.html" element={<Navigate to="/" replace />} />

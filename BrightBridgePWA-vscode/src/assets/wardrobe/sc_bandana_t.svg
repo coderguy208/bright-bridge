@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132.0 317.0 332 332" width="400" height="400"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#D24E4E"/><circle cx="4" cy="4" r="2.6" fill="#FFF7EE"/><circle cx="12" cy="12" r="2.6" fill="#FFF7EE"/></pattern><linearGradient id="sshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.25"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></linearGradient></defs><g stroke-linecap="round"><path d="M204,434 C250,452 376,452 422,434 L428,454 C376,474 250,474 198,454 Z" fill="url(#dots)" stroke="#3B2226" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M232,452 C280,466 346,466 394,452 L313,534 Z" fill="url(#dots)" stroke="#3B2226" stroke-width="5" stroke-linejoin="round"/>
+<path d="M244,458 L313,522 L382,458" fill="none" stroke="#FFF7EE" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M232,452 C280,466 346,466 394,452 L313,534 Z" fill="url(#sshade)"/>
+<path d="M206,446 C190,436 172,442 166,456 C180,460 194,456 206,446 Z" fill="url(#dots)" stroke="#3B2226" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M206,450 C196,462 186,476 178,486 C192,484 204,470 210,454 Z" fill="url(#dots)" stroke="#3B2226" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="208" cy="448" r="9" fill="#C24444" stroke="#3B2226" stroke-width="3.5"/></g></svg>

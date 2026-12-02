@@ -123,8 +123,8 @@ export default function HomePage() {
           </Link>
           <DashboardIconTiles />
           <Link className="orange-link dashboard-resources" to="/resources">Resources</Link>
-          <nav className="rewards-nav" aria-label="Rewards navigation"><Link to="/calendar">Calendar</Link><Link to="/rewards">Rewards</Link><Link to="/raffle">Raffle</Link><Link to="/companion">Customize</Link></nav>
-          <Link className="dashboard-companion" to="/companion"><Companion character={character} compact /></Link>
+          <nav className="rewards-nav" aria-label="Rewards navigation"><Link to="/calendar">Calendar</Link><Link to="/rewards">Rewards</Link><Link to="/raffle">Raffle</Link><Link to="/wardrobe">Wardrobe</Link></nav>
+          <Link className="dashboard-companion" to="/wardrobe" aria-label={`Open ${character.name}'s wardrobe`}><Companion character={character} compact /></Link>
         </section>
 
         <section className="dashboard-v2__middle">
