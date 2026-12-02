@@ -5,6 +5,7 @@ import { useAuth } from '../features/auth/authContext.js'
 import { getTodayEntry, localDateKey, saveTodayEntry } from '../features/journal/journalApi.js'
 import { recommendResources } from '../utils/recommendResources.js'
 import { resourceIcons } from '../utils/resourceIcons.js'
+import { useRewards } from '../context/RewardsContext.jsx'
 
 const { src: groundingToolsImg } = resourceIcons.grounding
 const { src: conflictDeescalationImg } = resourceIcons.conflict
@@ -21,6 +22,7 @@ const moods = { red: { label: 'Red mood' }, yellow: { label: 'Yellow mood' }, gr
 
 export default function DailyCheckinPage() {
   const { user } = useAuth()
+  const { logCheckIn } = useRewards()
   const navigate = useNavigate()
   const saved = getTodayEntry(user.id)
   const [note, setNote] = useState(() => saved?.content || '')
@@ -54,6 +56,7 @@ export default function DailyCheckinPage() {
       const selectedIds = recommendResources({ mood, text: note })
       const selected = selectedIds.map((id) => resourceTiles.find((tile) => tile.id === id))
       saveTodayEntry(user.id, { mood, text: note.trim(), date: localDateKey(), content: note.trim(), resources: selected.map((item) => item.name) })
+      logCheckIn({ green: 'good', yellow: 'okay', red: 'stressed' }[mood])
       setRecommendedIds(selectedIds)
       setHasSubmitted(true)
       setShowPrompts(false)

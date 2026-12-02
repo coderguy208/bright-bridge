@@ -6,6 +6,8 @@ import { getRecentEntries, getTodayEntry, localDateKey, subscribeToCheckins } fr
 import usePageTitle from '../lib/usePageTitle.js'
 import { resourceIcons } from '../utils/resourceIcons.js'
 import calmRoomImg from '../assets/icons/calm-room.png'
+import Companion from '../components/rewards/Companion.jsx'
+import { useRewards } from '../context/RewardsContext.jsx'
 
 export const SHOW_SAMPLE_CALENDAR_FOR_DEV = true
 
@@ -95,6 +97,7 @@ function SosModal({ close }) {
 export default function HomePage() {
   usePageTitle('Dashboard')
   const { user } = useAuth()
+  const { character } = useRewards()
   const [, setCheckinVersion] = useState(0)
   const [sos, setSos] = useState(false)
   const [calendarNow, setCalendarNow] = useState(() => new Date())
@@ -120,6 +123,8 @@ export default function HomePage() {
           </Link>
           <DashboardIconTiles />
           <Link className="orange-link dashboard-resources" to="/resources">Resources</Link>
+          <nav className="rewards-nav" aria-label="Rewards navigation"><Link to="/calendar">Calendar</Link><Link to="/rewards">Rewards</Link><Link to="/raffle">Raffle</Link><Link to="/companion">Customize</Link></nav>
+          <Link className="dashboard-companion" to="/companion"><Companion character={character} compact /></Link>
         </section>
 
         <section className="dashboard-v2__middle">

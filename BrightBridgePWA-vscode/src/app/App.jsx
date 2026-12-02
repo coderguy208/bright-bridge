@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider } from '../features/auth/AuthProvider.jsx'
+import { RewardsProvider } from '../context/RewardsContext.jsx'
 import ProtectedRoute from '../features/auth/ProtectedRoute.jsx'
 import DailyCheckinPage from '../pages/DailyCheckinPage.jsx'
 import { HelpPage, RelationshipHelpPage } from '../pages/HelpPages.jsx'
@@ -12,6 +13,7 @@ import {
 import LandingPage from '../pages/LandingPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import { ResourceDetailPage, ResourcesPage, SettingsPage } from '../pages/ResourcePages.jsx'
+import { CheckinCalendarPage, CompanionPage, RafflePage, StreakRewardsPage } from '../pages/RewardsPages.jsx'
 
 // Preserve the edit query string when an old deployed HTML URL is opened.
 function LegacyJournalRedirect() {
@@ -37,6 +39,10 @@ function AppRoutes() {
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/resources/:id" element={<ResourceDetailPage />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/calendar" element={<CheckinCalendarPage />} />
+        <Route path="/rewards" element={<StreakRewardsPage />} />
+        <Route path="/raffle" element={<RafflePage />} />
+        <Route path="/companion" element={<CompanionPage />} />
       </Route>
 
       <Route path="/index.html" element={<Navigate to="/" replace />} />
@@ -69,7 +75,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AppRoutes />
+        <RewardsProvider><AppRoutes /></RewardsProvider>
       </AuthProvider>
     </BrowserRouter>
   )

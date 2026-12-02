@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../features/auth/authContext.js'
+import { useRewards } from '../../context/RewardsContext.jsx'
 
 // Preserve the original bridge-and-sun artwork as a scalable inline logo.
 export function BrandLogo() {
@@ -113,10 +114,10 @@ export function StatusMessage({ children, tone = 'info' }) {
 }
 
 export function AppHeader() {
-  const { displayName, logout } = useAuth(); const navigate = useNavigate(); const [now, setNow] = useState(() => new Date())
+  const { displayName, logout } = useAuth(); const { bridgePoints } = useRewards(); const navigate = useNavigate(); const [now, setNow] = useState(() => new Date())
   useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(id) }, [])
   async function leave() { await logout(); navigate('/') }
-  return <header className="app-header"><div className="app-header__date"><time>{now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time><time>{now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}</time></div><h1>BrightBridge</h1><div className="app-header__user"><span>Welcome home, {displayName}!</span><button type="button" onClick={leave}>Log out</button></div></header>
+  return <header className="app-header"><div className="app-header__date"><time>{now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time><time>{now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}</time></div><h1>BrightBridge</h1><div className="app-header__user"><Link className="points-pill" to="/rewards" aria-label={`${bridgePoints} Bridge Points`}>◉ {bridgePoints}</Link><span>Welcome home, {displayName}!</span><button type="button" onClick={leave}>Log out</button></div></header>
 }
 
 const ANGLES = { red: -60, yellow: 0, green: 60 }
